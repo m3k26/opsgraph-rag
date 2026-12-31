@@ -234,17 +234,25 @@ async def test_merged_relation_weight(rag, stored_weight, curated_weight, expect
 
 
 @pytest.mark.asyncio
-async def test_new_objects_get_tracking_rows(rag):
-    await rag.ainsert_custom_kg(_custom_kg())
+@pytest.mark.parametrize("joined", [False, True])
+async def test_new_objects_get_tracking_rows(rag, joined):
+    payload = _custom_kg(weight=2 if joined else 1)
+    expected = [CURATED_CHUNK]
+    if joined:
+        payload["chunks"].append({"content": "Additional evidence", "source_id": "more"})
+        expected.append(compute_mdhash_id("Additional evidence", prefix="chunk-"))
+        for rows in ("entities", "relationships"):
+            payload[rows][0]["source_id"] = GRAPH_FIELD_SEP.join(["curated", "more"])
+    await rag.ainsert_custom_kg(payload)
 
     graph = rag.chunk_entity_relation_graph
     foo = await graph.get_node("Foo")
-    assert foo["source_id"] == CURATED_CHUNK
+    assert _ids(foo["source_id"]) == expected
     assert foo["file_path"] == "curated.md"
     # Bar is created as a placeholder endpoint from the relationship.
     bar = await graph.get_node("Bar")
-    assert (bar["description"], bar["source_id"]) == ("UNKNOWN", CURATED_CHUNK)
-    assert await _tracking(rag) == ([CURATED_CHUNK],) * 3
+    assert (bar["description"], _ids(bar["source_id"])) == ("UNKNOWN", expected)
+    assert await _tracking(rag) == (expected,) * 3
 
 
 @pytest.mark.asyncio

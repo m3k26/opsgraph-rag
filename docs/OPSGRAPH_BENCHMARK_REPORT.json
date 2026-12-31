@@ -1,0 +1,5471 @@
+{
+  "naive_dense": {
+    "metrics": {
+      "RootCauseHit@1": 0.3333333333333333,
+      "RootCauseHit@3": 0.6388888888888888,
+      "Recall@5": 0.3148148148148148,
+      "MRR": 0.4837962962962963,
+      "NDCG@5": 0.27703776825989845,
+      "CausalChainCompleteness": 0.46296296296296297,
+      "DeprecatedRunbookLeakRate": 0.4444444444444444,
+      "ActiveRunbookHit@1": 0,
+      "EntityNodeReductionRate": 0.0,
+      "FalseEntityMergeRate": 0.0,
+      "AvgDiagnoseLatencyMs": 10.42335,
+      "AvgIncrementalPurgeLatencyMs": 1.4075
+    },
+    "categories": {
+      "A": {
+        "RootCauseHit@1": 0.16666666666666666,
+        "RootCauseHit@3": 0.3333333333333333,
+        "Recall@5": 0.2361111111111111,
+        "MRR": 0.2361111111111111,
+        "NDCG@5": 0.19668609540397627,
+        "CausalChainCompleteness": 0.3402777777777778,
+        "DeprecatedRunbookLeakRate": 0.25,
+        "ActiveRunbookHit@1": 0
+      },
+      "B": {
+        "RootCauseHit@1": 0.5,
+        "RootCauseHit@3": 0.6666666666666666,
+        "Recall@5": 0.3125,
+        "MRR": 0.6041666666666666,
+        "NDCG@5": 0.26031214492646787,
+        "CausalChainCompleteness": 0.4444444444444444,
+        "DeprecatedRunbookLeakRate": 0.5,
+        "ActiveRunbookHit@1": 0
+      },
+      "C": {
+        "RootCauseHit@1": 0.3333333333333333,
+        "RootCauseHit@3": 0.9166666666666666,
+        "Recall@5": 0.3958333333333333,
+        "MRR": 0.6111111111111112,
+        "NDCG@5": 0.37411506444925124,
+        "CausalChainCompleteness": 0.6041666666666666,
+        "DeprecatedRunbookLeakRate": 0.5833333333333334,
+        "ActiveRunbookHit@1": 0
+      }
+    },
+    "cases": [
+      {
+        "category": "A",
+        "query": "网关",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:5",
+          "incident-1:1",
+          "runbook-1:1",
+          "topology-1:6",
+          "topology-1:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.25,
+          "MRR": 0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/checkout-svc-prod",
+        "gold": [
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-3:2",
+          "incident-1:2",
+          "topology-2:6",
+          "topology-4:6",
+          "topology-3:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-session-cache",
+          "token-svc",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.3333333333333333,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.2960819109658652,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "订单服务 缓存失效",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "topology-2:5",
+          "topology-2:6",
+          "incident-1:3",
+          "incident-3:3",
+          "incident-4:1"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/cart-svc-prod",
+        "gold": [
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "incident-6:2",
+          "incident-3:2",
+          "topology-2:6",
+          "topology-4:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc",
+          "coredns",
+          "istio-ingress",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.3333333333333333,
+          "MRR": 1.0,
+          "NDCG@5": 0.46927872602275644,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "认证服务 缓存失效",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:5",
+          "topology-3:6",
+          "incident-3:3",
+          "topology-6:4",
+          "incident-4:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/profile-svc-prod",
+        "gold": [
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "legacy-6:2",
+          "incident-3:2",
+          "topology-3:4",
+          "topology-3:3",
+          "topology-4:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "coredns",
+          "redis-session-cache",
+          "token-svc",
+          "profile-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 0.5,
+          "NDCG@5": 0.49818925746641285,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "支付服务",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "topology-4:5",
+          "topology-4:6",
+          "incident-4:1",
+          "runbook-4:1",
+          "topology-4:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "payment-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.25,
+          "MRR": 0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/billing-svc-prod",
+        "gold": [
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "legacy-6:3",
+          "legacy-4:3",
+          "legacy-3:3",
+          "legacy-5:3",
+          "legacy-1:3"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/recommend-svc-prod",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "topology-5:6",
+          "topology-5:3",
+          "incident-3:2",
+          "runbook-5:1",
+          "topology-5:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "feed-svc",
+          "redis-session-cache",
+          "token-svc",
+          "recommend-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.3333333333333333,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "FeedService",
+        "gold": [
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "legacy-1:2",
+          "incident-5:1",
+          "incident-2:1",
+          "incident-3:1",
+          "incident-4:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "mysql-inventory"
+        ],
+        "chains": [],
+        "remedy": "legacy-1:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "ExitCode 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "legacy-6:1",
+          "incident-6:2",
+          "legacy-6:3",
+          "legacy-6:2",
+          "topology-6:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "coredns",
+          "istio-ingress",
+          "coupon-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "PromoService",
+        "gold": [
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-2:1",
+          "incident-3:1",
+          "incident-4:1",
+          "incident-6:1",
+          "incident-5:1"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "api-gateway 请求超时",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:5",
+          "incident-1:1",
+          "runbook-1:1",
+          "topology-1:6",
+          "topology-1:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.25,
+          "MRR": 0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 504 at edge",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "legacy-1:1",
+          "incident-1:2",
+          "topology-1:2",
+          "legacy-1:3",
+          "topology-1:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "mysql-inventory",
+          "inventory-svc",
+          "api-gateway"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "OrderService totals frozen",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:1",
+          "runbook-2:1",
+          "incident-2:2",
+          "incident-2:3",
+          "topology-2:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc",
+          "cart-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.34620964322385606,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_CART_STALE after refresh",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "legacy-2:1",
+          "legacy-2:3",
+          "topology-2:2",
+          "legacy-2:2",
+          "incident-2:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "redis-order-cache",
+          "pricing-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-2:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.34620964322385606,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "auth-svc login failed",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:3",
+          "topology-3:2",
+          "incident-3:3",
+          "topology-6:3",
+          "topology-6:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "profile-svc",
+          "auth-svc",
+          "promo-svc",
+          "coupon-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.6366824387328317,
+          "CausalChainCompleteness": 0.3333333333333333,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 502 signing in",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "legacy-3:1",
+          "incident-3:2",
+          "topology-3:2",
+          "legacy-3:2",
+          "topology-6:5"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-session-cache",
+          "token-svc",
+          "auth-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "PaymentService confirmation stalled",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:1",
+          "runbook-4:1",
+          "incident-4:4",
+          "incident-4:3",
+          "runbook-4:3"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_PAY_PENDING on submit",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "legacy-4:1",
+          "legacy-4:3",
+          "legacy-4:2",
+          "legacy-6:1",
+          "legacy-2:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger"
+        ],
+        "chains": [],
+        "remedy": "legacy-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "RecommendService blank tiles",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:1",
+          "runbook-5:1",
+          "incident-5:3",
+          "incident-5:2",
+          "incident-5:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster",
+          "k8s-worker-pool"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.16812753627111746,
+          "CausalChainCompleteness": 0.6666666666666666,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_FEED_EMPTY on mobile",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "legacy-5:1",
+          "topology-6:6",
+          "legacy-5:2",
+          "topology-1:6",
+          "legacy-5:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster"
+        ],
+        "chains": [],
+        "remedy": "legacy-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "coupon-svc pods restarting",
+        "gold": [
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "topology-6:2",
+          "topology-6:3",
+          "legacy-6:2",
+          "topology-3:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService",
+          "coupon-svc",
+          "promo-svc",
+          "coredns",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0.25,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.3333333333333333,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "OOMKilled during voucher sale",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "legacy-6:2",
+          "legacy-6:3",
+          "legacy-6:1",
+          "incident-6:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 0.5,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.net.SocketTimeoutException: HTTP 504\n at Gateway.route(Gateway.java:92)",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:2",
+          "legacy-1:1",
+          "legacy-1:2",
+          "incident-1:2",
+          "topology-1:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-1:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.5585075862632192,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"api-gateway\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 504 at edge\"}}]}",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:5",
+          "topology-1:2",
+          "incident-1:1",
+          "topology-1:6",
+          "incident-1:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "panic: ERR_CART_STALE\ngoroutine 17 [running]:\nmain.cart()\n /srv/main.go:81",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "legacy-2:1",
+          "topology-2:2",
+          "incident-2:2",
+          "legacy-2:3",
+          "legacy-2:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "redis-order-cache",
+          "pricing-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-2:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"OrderService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_CART_STALE after refresh\"}}]}",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:1",
+          "incident-2:2",
+          "incident-2:4",
+          "incident-2:3",
+          "topology-2:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc",
+          "order-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Unhealthy pod/auth-svc-9 Readiness probe failed: HTTP 502",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "runbook-6:1",
+          "runbook-3:1",
+          "runbook-2:1",
+          "legacy-3:1",
+          "runbook-6:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "coredns"
+        ],
+        "chains": [],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"auth-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 502 signing in\"}}]}",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:2",
+          "incident-3:2",
+          "incident-2:1",
+          "topology-3:3",
+          "topology-6:5"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "redis-session-cache",
+          "token-svc",
+          "profile-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.5,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.lang.IllegalStateException: ERR_PAY_PENDING\n at Charge.submit(Charge.java:44)",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "legacy-4:1",
+          "legacy-4:2",
+          "legacy-4:3",
+          "legacy-6:1",
+          "legacy-2:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger"
+        ],
+        "chains": [],
+        "remedy": "legacy-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"PaymentService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_PAY_PENDING on submit\"}}]}",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "incident-4:1",
+          "legacy-4:1",
+          "runbook-4:3",
+          "legacy-4:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger",
+          "ledger-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.3903800499921017,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning BackOff pod/recommend-svc-7 CrashLoopBackOff ERR_FEED_EMPTY",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "legacy-5:1",
+          "topology-5:2",
+          "legacy-5:3",
+          "legacy-5:2",
+          "incident-5:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "recommend-svc",
+          "kafka-cluster",
+          "k8s-worker-pool"
+        ],
+        "chains": [],
+        "remedy": "legacy-5:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"RecommendService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_FEED_EMPTY on mobile\"}}]}",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:1",
+          "incident-5:2",
+          "topology-6:6",
+          "incident-2:1",
+          "topology-1:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster",
+          "k8s-worker-pool"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.24630238874073,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Killing pod/coupon-svc-2 Last State: OOMKilled Exit Code: 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "legacy-6:1",
+          "topology-6:2",
+          "incident-6:2",
+          "legacy-6:3",
+          "legacy-6:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "coupon-svc",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"coupon-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"OOMKilled during voucher sale\"}}]}",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "topology-6:2",
+          "legacy-6:2",
+          "incident-6:2",
+          "legacy-6:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService",
+          "coupon-svc",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.4144299250118475,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      }
+    ]
+  },
+  "local_1hop_no_er": {
+    "metrics": {
+      "RootCauseHit@1": 0,
+      "RootCauseHit@3": 0.16666666666666666,
+      "Recall@5": 0.3333333333333333,
+      "MRR": 0.05555555555555555,
+      "NDCG@5": 0.3766968672421124,
+      "CausalChainCompleteness": 0.3819444444444444,
+      "DeprecatedRunbookLeakRate": 0,
+      "ActiveRunbookHit@1": 0,
+      "EntityNodeReductionRate": 0.0,
+      "FalseEntityMergeRate": 0.0,
+      "AvgDiagnoseLatencyMs": 1.2733,
+      "AvgIncrementalPurgeLatencyMs": 1.4075
+    },
+    "categories": {
+      "A": {
+        "RootCauseHit@1": 0,
+        "RootCauseHit@3": 0,
+        "Recall@5": 0.0,
+        "MRR": 0,
+        "NDCG@5": 0.0,
+        "CausalChainCompleteness": 0.020833333333333332,
+        "DeprecatedRunbookLeakRate": 0,
+        "ActiveRunbookHit@1": 0
+      },
+      "B": {
+        "RootCauseHit@1": 0,
+        "RootCauseHit@3": 0.25,
+        "Recall@5": 0.4375,
+        "MRR": 0.08333333333333333,
+        "NDCG@5": 0.5007531534262969,
+        "CausalChainCompleteness": 0.5,
+        "DeprecatedRunbookLeakRate": 0,
+        "ActiveRunbookHit@1": 0
+      },
+      "C": {
+        "RootCauseHit@1": 0,
+        "RootCauseHit@3": 0.25,
+        "Recall@5": 0.5625,
+        "MRR": 0.08333333333333333,
+        "NDCG@5": 0.6293374483000402,
+        "CausalChainCompleteness": 0.625,
+        "DeprecatedRunbookLeakRate": 0,
+        "ActiveRunbookHit@1": 0
+      }
+    },
+    "cases": [
+      {
+        "category": "A",
+        "query": "网关",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:5"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/checkout-svc-prod",
+        "gold": [
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "订单服务 缓存失效",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "topology-2:5"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/cart-svc-prod",
+        "gold": [
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "认证服务 缓存失效",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:5"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/profile-svc-prod",
+        "gold": [
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "支付服务",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "topology-4:5"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/billing-svc-prod",
+        "gold": [
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/recommend-svc-prod",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "topology-5:6"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "FeedService",
+        "gold": [
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "ExitCode 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "incident-6:1",
+          "runbook-6:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.25,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "PromoService",
+        "gold": [
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "api-gateway 请求超时",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:2",
+          "topology-1:3",
+          "incident-1:2",
+          "legacy-1:1",
+          "topology-1:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "checkout-svc",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 504 at edge",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:2",
+          "legacy-1:1",
+          "topology-1:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "checkout-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "OrderService totals frozen",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:1",
+          "runbook-2:1"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_CART_STALE after refresh",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "topology-2:2",
+          "legacy-2:1",
+          "topology-2:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "cart-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "auth-svc login failed",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:2",
+          "topology-3:3",
+          "incident-3:2",
+          "legacy-3:1",
+          "topology-3:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "profile-svc",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 502 signing in",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:2",
+          "legacy-3:1",
+          "topology-3:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "profile-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "PaymentService confirmation stalled",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:1",
+          "runbook-4:1"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_PAY_PENDING on submit",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "topology-4:2",
+          "legacy-4:1",
+          "topology-4:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "payment-svc",
+          "billing-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "RecommendService blank tiles",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:1",
+          "runbook-5:1"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_FEED_EMPTY on mobile",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "topology-5:2",
+          "legacy-5:1",
+          "topology-5:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "recommend-svc",
+          "feed-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "coupon-svc pods restarting",
+        "gold": [
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "topology-6:2",
+          "topology-6:3",
+          "incident-6:2",
+          "legacy-6:1",
+          "topology-6:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "coupon-svc",
+          "promo-svc",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "OOMKilled during voucher sale",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "topology-6:2",
+          "legacy-6:1",
+          "topology-6:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "coupon-svc",
+          "promo-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.net.SocketTimeoutException: HTTP 504\n at Gateway.route(Gateway.java:92)",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:2",
+          "legacy-1:1",
+          "topology-1:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "checkout-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"api-gateway\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 504 at edge\"}}]}",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "topology-1:2",
+          "topology-1:3",
+          "legacy-1:1",
+          "incident-1:2",
+          "topology-1:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "checkout-svc",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "panic: ERR_CART_STALE\ngoroutine 17 [running]:\nmain.cart()\n /srv/main.go:81",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "topology-2:2",
+          "legacy-2:1",
+          "topology-2:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "cart-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"OrderService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_CART_STALE after refresh\"}}]}",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "topology-2:2",
+          "incident-2:1",
+          "legacy-2:1",
+          "runbook-2:1",
+          "topology-2:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "cart-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5413996682199069,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Unhealthy pod/auth-svc-9 Readiness probe failed: HTTP 502",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:2",
+          "legacy-3:1",
+          "topology-3:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "profile-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"auth-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 502 signing in\"}}]}",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:2",
+          "topology-3:3",
+          "legacy-3:1",
+          "incident-3:2",
+          "topology-3:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "profile-svc",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.lang.IllegalStateException: ERR_PAY_PENDING\n at Charge.submit(Charge.java:44)",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "topology-4:2",
+          "legacy-4:1",
+          "topology-4:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "payment-svc",
+          "billing-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"PaymentService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_PAY_PENDING on submit\"}}]}",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "topology-4:2",
+          "incident-4:1",
+          "legacy-4:1",
+          "runbook-4:1",
+          "topology-4:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "payment-svc",
+          "billing-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5413996682199069,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning BackOff pod/recommend-svc-7 CrashLoopBackOff ERR_FEED_EMPTY",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "topology-5:2",
+          "legacy-5:1",
+          "topology-5:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "recommend-svc",
+          "feed-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"RecommendService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_FEED_EMPTY on mobile\"}}]}",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "topology-5:2",
+          "incident-5:1",
+          "legacy-5:1",
+          "runbook-5:1",
+          "topology-5:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "recommend-svc",
+          "feed-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5413996682199069,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Killing pod/coupon-svc-2 Last State: OOMKilled Exit Code: 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "topology-6:2",
+          "legacy-6:1",
+          "topology-6:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "coupon-svc",
+          "promo-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"coupon-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"OOMKilled during voucher sale\"}}]}",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "topology-6:2",
+          "topology-6:3",
+          "legacy-6:1",
+          "incident-6:2",
+          "topology-6:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "coupon-svc",
+          "promo-svc",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      }
+    ]
+  },
+  "opsgraph_hybrid_no_ppr": {
+    "metrics": {
+      "RootCauseHit@1": 0.4444444444444444,
+      "RootCauseHit@3": 0.8055555555555556,
+      "Recall@5": 0.4652777777777778,
+      "MRR": 0.6134259259259259,
+      "NDCG@5": 0.4165913379312478,
+      "CausalChainCompleteness": 0.6712962962962963,
+      "DeprecatedRunbookLeakRate": 0.3333333333333333,
+      "ActiveRunbookHit@1": 0,
+      "EntityNodeReductionRate": 0.2833333333333333,
+      "FalseEntityMergeRate": 0.0,
+      "AvgDiagnoseLatencyMs": 11.10251388888889,
+      "AvgIncrementalPurgeLatencyMs": 1.4075
+    },
+    "categories": {
+      "A": {
+        "RootCauseHit@1": 0.5833333333333334,
+        "RootCauseHit@3": 0.6666666666666666,
+        "Recall@5": 0.5,
+        "MRR": 0.625,
+        "NDCG@5": 0.4941066281402171,
+        "CausalChainCompleteness": 0.6736111111111112,
+        "DeprecatedRunbookLeakRate": 0.16666666666666666,
+        "ActiveRunbookHit@1": 0
+      },
+      "B": {
+        "RootCauseHit@1": 0.4166666666666667,
+        "RootCauseHit@3": 0.75,
+        "Recall@5": 0.3958333333333333,
+        "MRR": 0.5902777777777778,
+        "NDCG@5": 0.29498229453287295,
+        "CausalChainCompleteness": 0.5902777777777778,
+        "DeprecatedRunbookLeakRate": 0.4166666666666667,
+        "ActiveRunbookHit@1": 0
+      },
+      "C": {
+        "RootCauseHit@1": 0.3333333333333333,
+        "RootCauseHit@3": 1,
+        "Recall@5": 0.5,
+        "MRR": 0.625,
+        "NDCG@5": 0.4606850911206534,
+        "CausalChainCompleteness": 0.75,
+        "DeprecatedRunbookLeakRate": 0.4166666666666667,
+        "ActiveRunbookHit@1": 0
+      }
+    },
+    "cases": [
+      {
+        "category": "A",
+        "query": "网关",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:1",
+          "topology-1:5",
+          "topology-1:6",
+          "runbook-1:1",
+          "incident-1:4"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/checkout-svc-prod",
+        "gold": [
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "topology-1:4",
+          "topology-1:3",
+          "incident-3:2",
+          "topology-2:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "mysql-inventory",
+          "inventory-svc",
+          "checkout-svc",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 1.0,
+          "NDCG@5": 0.7039180890341347,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "订单服务 缓存失效",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "topology-2:5",
+          "topology-2:6",
+          "incident-2:1",
+          "runbook-2:1",
+          "incident-2:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.6666666666666666,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/cart-svc-prod",
+        "gold": [
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "topology-2:3",
+          "topology-2:4",
+          "incident-6:2",
+          "incident-3:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc",
+          "cart-svc",
+          "coredns",
+          "istio-ingress",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 1.0,
+          "NDCG@5": 0.7653606369886217,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "认证服务 缓存失效",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:5",
+          "topology-3:6",
+          "topology-3:2",
+          "incident-3:3",
+          "topology-3:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "profile-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.34620964322385606,
+          "CausalChainCompleteness": 0.3333333333333333,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/profile-svc-prod",
+        "gold": [
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:3",
+          "incident-3:2",
+          "topology-3:4",
+          "legacy-6:2",
+          "topology-4:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "profile-svc",
+          "redis-session-cache",
+          "token-svc",
+          "coredns"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 0.5,
+          "NDCG@5": 0.7653606369886217,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "支付服务",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "topology-4:5",
+          "topology-4:6",
+          "incident-4:1",
+          "runbook-4:1",
+          "topology-4:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "payment-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.25,
+          "MRR": 0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/billing-svc-prod",
+        "gold": [
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "topology-4:4",
+          "topology-4:3",
+          "legacy-6:3",
+          "legacy-4:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger",
+          "ledger-svc",
+          "billing-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 1.0,
+          "NDCG@5": 0.7039180890341347,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/recommend-svc-prod",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "topology-5:6",
+          "topology-5:3",
+          "runbook-5:1",
+          "incident-5:1",
+          "topology-5:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "feed-svc",
+          "recommend-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.5,
+          "MRR": 0,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.3333333333333333,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "FeedService",
+        "gold": [
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "topology-5:3",
+          "topology-5:4",
+          "legacy-1:2",
+          "incident-5:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster",
+          "k8s-worker-pool",
+          "feed-svc",
+          "mysql-inventory"
+        ],
+        "chains": [],
+        "remedy": "legacy-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 1.0,
+          "NDCG@5": 0.7653606369886217,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "ExitCode 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "legacy-6:1",
+          "incident-6:2",
+          "incident-6:3",
+          "topology-6:2",
+          "legacy-6:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "coredns",
+          "istio-ingress",
+          "CouponService",
+          "coupon-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.4144299250118475,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "A",
+        "query": "PromoService",
+        "gold": [
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "topology-6:3",
+          "topology-6:4",
+          "incident-2:1",
+          "incident-3:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "coredns",
+          "istio-ingress",
+          "promo-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.6666666666666666,
+          "MRR": 1.0,
+          "NDCG@5": 0.7653606369886217,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "api-gateway 请求超时",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:1",
+          "topology-1:5",
+          "topology-1:6",
+          "runbook-1:1",
+          "topology-1:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.25,
+          "MRR": 0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 504 at edge",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "legacy-1:1",
+          "topology-1:2",
+          "incident-1:2",
+          "incident-3:3",
+          "legacy-1:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "OrderService totals frozen",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:1",
+          "runbook-2:1",
+          "incident-2:3",
+          "topology-2:6",
+          "incident-2:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.6666666666666666,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_CART_STALE after refresh",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "legacy-2:1",
+          "legacy-2:3",
+          "topology-2:2",
+          "legacy-2:2",
+          "incident-2:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "redis-order-cache",
+          "pricing-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-2:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.34620964322385606,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "auth-svc login failed",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:3",
+          "topology-3:3",
+          "topology-3:2",
+          "incident-3:2",
+          "topology-3:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "profile-svc",
+          "auth-svc",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.6096199500078984,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 502 signing in",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "legacy-3:1",
+          "incident-3:2",
+          "topology-3:2",
+          "legacy-3:2",
+          "legacy-3:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-session-cache",
+          "token-svc",
+          "auth-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "PaymentService confirmation stalled",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:1",
+          "runbook-4:1",
+          "incident-4:4",
+          "incident-4:3",
+          "runbook-4:3"
+        ],
+        "roots": [],
+        "candidates": [],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.0,
+          "MRR": 0,
+          "NDCG@5": 0.0,
+          "CausalChainCompleteness": 0.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_PAY_PENDING on submit",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "legacy-4:1",
+          "legacy-4:2",
+          "legacy-4:3",
+          "topology-4:2",
+          "incident-4:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger",
+          "payment-svc",
+          "ledger-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.3191471544989227,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "RecommendService blank tiles",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:1",
+          "incident-5:3",
+          "runbook-5:1",
+          "incident-5:2",
+          "incident-5:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster",
+          "k8s-worker-pool"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.16812753627111746,
+          "CausalChainCompleteness": 0.6666666666666666,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_FEED_EMPTY on mobile",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "legacy-5:1",
+          "legacy-5:2",
+          "topology-1:6",
+          "legacy-5:3",
+          "incident-5:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster",
+          "k8s-worker-pool"
+        ],
+        "chains": [],
+        "remedy": "legacy-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "coupon-svc pods restarting",
+        "gold": [
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "topology-6:2",
+          "topology-6:3",
+          "incident-6:2",
+          "incident-6:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService",
+          "coupon-svc",
+          "promo-svc",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 0,
+          "Recall@5": 0.75,
+          "MRR": 0.25,
+          "NDCG@5": 0.6096199500078984,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "B",
+        "query": "OOMKilled during voucher sale",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "legacy-6:2",
+          "legacy-6:3",
+          "legacy-6:1",
+          "topology-6:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService",
+          "coredns",
+          "coupon-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 0.5,
+          "NDCG@5": 0.15101961822780524,
+          "CausalChainCompleteness": 0.25,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.net.SocketTimeoutException: HTTP 504\n at Gateway.route(Gateway.java:92)",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "legacy-1:1",
+          "topology-1:2",
+          "legacy-1:2",
+          "incident-1:2",
+          "legacy-1:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-1:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.4144299250118475,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"api-gateway\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 504 at edge\"}}]}",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:1",
+          "topology-1:5",
+          "topology-1:6",
+          "topology-1:2",
+          "incident-1:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "api-gateway",
+          "mysql-inventory",
+          "inventory-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.3191471544989227,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "panic: ERR_CART_STALE\ngoroutine 17 [running]:\nmain.cart()\n /srv/main.go:81",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "legacy-2:1",
+          "topology-2:2",
+          "incident-2:2",
+          "legacy-2:2",
+          "legacy-2:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "order-svc",
+          "redis-order-cache",
+          "pricing-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-2:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.44149241373678083,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"OrderService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_CART_STALE after refresh\"}}]}",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "topology-2:2",
+          "incident-2:1",
+          "legacy-2:3",
+          "incident-2:4"
+        ],
+        "roots": [],
+        "candidates": [
+          "redis-order-cache",
+          "pricing-svc",
+          "order-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.6366824387328317,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Unhealthy pod/auth-svc-9 Readiness probe failed: HTTP 502",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "legacy-3:1",
+          "runbook-6:2",
+          "topology-3:2",
+          "incident-3:2",
+          "legacy-3:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "coredns",
+          "auth-svc",
+          "redis-session-cache",
+          "token-svc"
+        ],
+        "chains": [],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.36331756126716835,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"auth-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 502 signing in\"}}]}",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "topology-3:2",
+          "incident-3:2",
+          "topology-3:3",
+          "incident-3:1",
+          "legacy-3:1"
+        ],
+        "roots": [],
+        "candidates": [
+          "auth-svc",
+          "redis-session-cache",
+          "token-svc",
+          "profile-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 0.5,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.lang.IllegalStateException: ERR_PAY_PENDING\n at Charge.submit(Charge.java:44)",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "legacy-4:1",
+          "legacy-4:2",
+          "legacy-4:3",
+          "topology-4:2",
+          "incident-4:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger",
+          "payment-svc",
+          "ledger-svc"
+        ],
+        "chains": [],
+        "remedy": "legacy-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.3191471544989227,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"PaymentService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_PAY_PENDING on submit\"}}]}",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "topology-4:6",
+          "incident-4:1",
+          "legacy-4:1",
+          "runbook-4:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "tidb-ledger",
+          "ledger-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.25,
+          "MRR": 1.0,
+          "NDCG@5": 0.3903800499921017,
+          "CausalChainCompleteness": 0.5,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning BackOff pod/recommend-svc-7 CrashLoopBackOff ERR_FEED_EMPTY",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "legacy-5:1",
+          "topology-5:2",
+          "legacy-5:2",
+          "legacy-5:3",
+          "incident-5:2"
+        ],
+        "roots": [],
+        "candidates": [
+          "recommend-svc",
+          "kafka-cluster",
+          "k8s-worker-pool"
+        ],
+        "chains": [],
+        "remedy": "legacy-5:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.5,
+          "NDCG@5": 0.3973220069685352,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"RecommendService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_FEED_EMPTY on mobile\"}}]}",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "incident-5:1",
+          "topology-5:2",
+          "legacy-5:1",
+          "topology-5:6"
+        ],
+        "roots": [],
+        "candidates": [
+          "kafka-cluster",
+          "k8s-worker-pool",
+          "recommend-svc"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 1.0,
+          "NDCG@5": 0.5855700749881525,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Killing pod/coupon-svc-2 Last State: OOMKilled Exit Code: 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "legacy-6:1",
+          "topology-6:2",
+          "incident-6:3",
+          "incident-6:2",
+          "legacy-6:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "coupon-svc",
+          "CouponService",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": null,
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.4144299250118475,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 0
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"coupon-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"OOMKilled during voucher sale\"}}]}",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:3",
+          "topology-6:2",
+          "legacy-6:2",
+          "incident-6:2",
+          "legacy-6:3"
+        ],
+        "roots": [],
+        "candidates": [
+          "CouponService",
+          "coupon-svc",
+          "coredns",
+          "istio-ingress"
+        ],
+        "chains": [],
+        "remedy": "legacy-6:2",
+        "scores": {
+          "RootCauseHit@1": 0,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.5,
+          "MRR": 0.3333333333333333,
+          "NDCG@5": 0.4144299250118475,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 1,
+          "ActiveRunbookHit@1": 0
+        }
+      }
+    ]
+  },
+  "opsgraph_full": {
+    "metrics": {
+      "RootCauseHit@1": 1,
+      "RootCauseHit@3": 1,
+      "Recall@5": 0.8611111111111112,
+      "MRR": 1.0,
+      "NDCG@5": 0.8822223145280833,
+      "CausalChainCompleteness": 0.9375,
+      "DeprecatedRunbookLeakRate": 0,
+      "ActiveRunbookHit@1": 1,
+      "EntityNodeReductionRate": 0.2833333333333333,
+      "FalseEntityMergeRate": 0.0,
+      "AvgDiagnoseLatencyMs": 10.005986111111111,
+      "AvgIncrementalPurgeLatencyMs": 1.4075
+    },
+    "categories": {
+      "A": {
+        "RootCauseHit@1": 1,
+        "RootCauseHit@3": 1,
+        "Recall@5": 0.8958333333333334,
+        "MRR": 1.0,
+        "NDCG@5": 0.897549338737366,
+        "CausalChainCompleteness": 1.0,
+        "DeprecatedRunbookLeakRate": 0,
+        "ActiveRunbookHit@1": 1
+      },
+      "B": {
+        "RootCauseHit@1": 1,
+        "RootCauseHit@3": 1,
+        "Recall@5": 0.7916666666666666,
+        "MRR": 1.0,
+        "NDCG@5": 0.8457663631314611,
+        "CausalChainCompleteness": 0.9166666666666666,
+        "DeprecatedRunbookLeakRate": 0,
+        "ActiveRunbookHit@1": 1
+      },
+      "C": {
+        "RootCauseHit@1": 1,
+        "RootCauseHit@3": 1,
+        "Recall@5": 0.8958333333333334,
+        "MRR": 1.0,
+        "NDCG@5": 0.9033512417154227,
+        "CausalChainCompleteness": 0.8958333333333334,
+        "DeprecatedRunbookLeakRate": 0,
+        "ActiveRunbookHit@1": 1
+      }
+    },
+    "cases": [
+      {
+        "category": "A",
+        "query": "网关",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "runbook-1:2",
+          "runbook-1:1",
+          "incident-1:1",
+          "topology-1:3"
+        ],
+        "roots": [
+          "db:mysql-inventory"
+        ],
+        "candidates": [
+          "db:mysql-inventory"
+        ],
+        "chains": [
+          [
+            "svc:api-gateway",
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ]
+        ],
+        "remedy": "runbook-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.787702056960637,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/checkout-svc-prod",
+        "gold": [
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "runbook-1:2",
+          "topology-1:4",
+          "topology-1:3",
+          "incident-3:2"
+        ],
+        "roots": [
+          "db:mysql-inventory"
+        ],
+        "candidates": [
+          "db:mysql-inventory"
+        ],
+        "chains": [
+          [
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ]
+        ],
+        "remedy": "runbook-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9674679834891693,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "订单服务 缓存失效",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "runbook-2:2",
+          "runbook-2:1",
+          "topology-2:3",
+          "incident-2:1"
+        ],
+        "roots": [
+          "mw:redis-order-cache"
+        ],
+        "candidates": [
+          "mw:redis-order-cache"
+        ],
+        "chains": [
+          [
+            "svc:order",
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ]
+        ],
+        "remedy": "runbook-2:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/cart-svc-prod",
+        "gold": [
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "runbook-2:2",
+          "topology-2:4",
+          "topology-2:3",
+          "incident-3:2"
+        ],
+        "roots": [
+          "mw:redis-order-cache"
+        ],
+        "candidates": [
+          "mw:redis-order-cache"
+        ],
+        "chains": [
+          [
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ]
+        ],
+        "remedy": "runbook-2:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9674679834891693,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "认证服务 缓存失效",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:2",
+          "runbook-3:2",
+          "topology-3:3",
+          "runbook-3:1",
+          "topology-3:5"
+        ],
+        "roots": [
+          "mw:redis-session-cache"
+        ],
+        "candidates": [
+          "mw:redis-session-cache"
+        ],
+        "chains": [
+          [
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ]
+        ],
+        "remedy": "runbook-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/profile-svc-prod",
+        "gold": [
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:2",
+          "runbook-3:2",
+          "topology-3:4",
+          "topology-3:3",
+          "incident-2:2"
+        ],
+        "roots": [
+          "mw:redis-session-cache"
+        ],
+        "candidates": [
+          "mw:redis-session-cache"
+        ],
+        "chains": [
+          [
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ]
+        ],
+        "remedy": "runbook-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9674679834891693,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "支付服务",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "runbook-4:2",
+          "runbook-4:1",
+          "topology-4:3",
+          "incident-4:1"
+        ],
+        "roots": [
+          "db:tidb-ledger"
+        ],
+        "candidates": [
+          "db:tidb-ledger"
+        ],
+        "chains": [
+          [
+            "svc:payment",
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ]
+        ],
+        "remedy": "runbook-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/billing-svc-prod",
+        "gold": [
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "runbook-4:2",
+          "topology-4:4",
+          "topology-4:3",
+          "incident-2:2"
+        ],
+        "roots": [
+          "db:tidb-ledger"
+        ],
+        "candidates": [
+          "db:tidb-ledger"
+        ],
+        "chains": [
+          [
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ]
+        ],
+        "remedy": "runbook-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9674679834891693,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "deploy/recommend-svc-prod",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "runbook-5:2",
+          "topology-5:3",
+          "runbook-5:1",
+          "incident-5:1"
+        ],
+        "roots": [
+          "mw:kafka-cluster"
+        ],
+        "candidates": [
+          "mw:kafka-cluster"
+        ],
+        "chains": [
+          [
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ]
+        ],
+        "remedy": "runbook-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "FeedService",
+        "gold": [
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "runbook-5:2",
+          "topology-5:4",
+          "topology-5:3",
+          "topology-1:6"
+        ],
+        "roots": [
+          "mw:kafka-cluster"
+        ],
+        "candidates": [
+          "mw:kafka-cluster"
+        ],
+        "chains": [
+          [
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ]
+        ],
+        "remedy": "runbook-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9674679834891693,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "ExitCode 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "incident-6:3",
+          "runbook-6:2",
+          "topology-6:2",
+          "topology-6:3"
+        ],
+        "roots": [
+          "infra:coredns"
+        ],
+        "candidates": [
+          "infra:coredns"
+        ],
+        "chains": [
+          [
+            "err:oom_killed",
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ]
+        ],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9047172294870751,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "A",
+        "query": "PromoService",
+        "gold": [
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "runbook-6:2",
+          "topology-6:4",
+          "topology-6:3",
+          "incident-2:1"
+        ],
+        "roots": [
+          "infra:coredns"
+        ],
+        "candidates": [
+          "infra:coredns"
+        ],
+        "chains": [
+          [
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ]
+        ],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9674679834891693,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "api-gateway 请求超时",
+        "gold": [
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "runbook-1:2",
+          "runbook-1:1",
+          "incident-1:1",
+          "topology-1:3"
+        ],
+        "roots": [
+          "db:mysql-inventory"
+        ],
+        "candidates": [
+          "db:mysql-inventory"
+        ],
+        "chains": [
+          [
+            "svc:api-gateway",
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ]
+        ],
+        "remedy": "runbook-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.787702056960637,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 504 at edge",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "runbook-1:2",
+          "topology-1:2",
+          "topology-1:3",
+          "topology-1:4"
+        ],
+        "roots": [
+          "db:mysql-inventory"
+        ],
+        "candidates": [
+          "db:mysql-inventory"
+        ],
+        "chains": [
+          [
+            "err:http_504",
+            "svc:api-gateway",
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ]
+        ],
+        "remedy": "runbook-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 1.0,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "OrderService totals frozen",
+        "gold": [
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "runbook-2:2",
+          "runbook-2:1",
+          "topology-2:3",
+          "incident-2:1"
+        ],
+        "roots": [
+          "mw:redis-order-cache"
+        ],
+        "candidates": [
+          "mw:redis-order-cache"
+        ],
+        "chains": [
+          [
+            "svc:order",
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ]
+        ],
+        "remedy": "runbook-2:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_CART_STALE after refresh",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "runbook-2:2",
+          "topology-2:2",
+          "topology-2:3",
+          "topology-2:4"
+        ],
+        "roots": [
+          "mw:redis-order-cache"
+        ],
+        "candidates": [
+          "mw:redis-order-cache"
+        ],
+        "chains": [
+          [
+            "err:err_cart_stale",
+            "svc:order",
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ]
+        ],
+        "remedy": "runbook-2:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 1.0,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "auth-svc login failed",
+        "gold": [
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:2",
+          "runbook-3:2",
+          "topology-3:3",
+          "runbook-3:1",
+          "incident-3:1"
+        ],
+        "roots": [
+          "mw:redis-session-cache"
+        ],
+        "candidates": [
+          "mw:redis-session-cache"
+        ],
+        "chains": [
+          [
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ]
+        ],
+        "remedy": "runbook-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "HTTP 502 signing in",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:2",
+          "runbook-3:2",
+          "topology-3:2",
+          "runbook-3:1",
+          "incident-3:1"
+        ],
+        "roots": [
+          "mw:redis-session-cache"
+        ],
+        "candidates": [
+          "mw:redis-session-cache"
+        ],
+        "chains": [
+          [
+            "err:http_502",
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ]
+        ],
+        "remedy": "runbook-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "PaymentService confirmation stalled",
+        "gold": [
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "runbook-4:2",
+          "runbook-4:1",
+          "incident-4:1",
+          "topology-4:3"
+        ],
+        "roots": [
+          "db:tidb-ledger"
+        ],
+        "candidates": [
+          "db:tidb-ledger"
+        ],
+        "chains": [
+          [
+            "svc:payment",
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ]
+        ],
+        "remedy": "runbook-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.787702056960637,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_PAY_PENDING on submit",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "runbook-4:2",
+          "topology-4:2",
+          "topology-4:6",
+          "runbook-2:3"
+        ],
+        "roots": [
+          "db:tidb-ledger"
+        ],
+        "candidates": [
+          "db:tidb-ledger"
+        ],
+        "chains": [
+          [
+            "err:err_pay_pending",
+            "svc:payment",
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ]
+        ],
+        "remedy": "runbook-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "RecommendService blank tiles",
+        "gold": [
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "runbook-5:2",
+          "runbook-5:1",
+          "topology-5:3",
+          "incident-5:1"
+        ],
+        "roots": [
+          "mw:kafka-cluster"
+        ],
+        "candidates": [
+          "mw:kafka-cluster"
+        ],
+        "chains": [
+          [
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ]
+        ],
+        "remedy": "runbook-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "ERR_FEED_EMPTY on mobile",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "runbook-5:2",
+          "topology-5:2",
+          "topology-1:6",
+          "topology-6:6"
+        ],
+        "roots": [
+          "mw:kafka-cluster"
+        ],
+        "candidates": [
+          "mw:kafka-cluster"
+        ],
+        "chains": [
+          [
+            "err:err_feed_empty",
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ]
+        ],
+        "remedy": "runbook-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "coupon-svc pods restarting",
+        "gold": [
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "runbook-6:2",
+          "topology-6:3",
+          "runbook-6:1",
+          "incident-6:3"
+        ],
+        "roots": [
+          "infra:coredns"
+        ],
+        "candidates": [
+          "infra:coredns"
+        ],
+        "chains": [
+          [
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ]
+        ],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8318724637288826,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "B",
+        "query": "OOMKilled during voucher sale",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "runbook-6:2",
+          "incident-6:3",
+          "topology-6:2",
+          "incident-1:3"
+        ],
+        "roots": [
+          "infra:coredns"
+        ],
+        "candidates": [
+          "infra:coredns"
+        ],
+        "chains": [
+          [
+            "err:oom_killed",
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ]
+        ],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.net.SocketTimeoutException: HTTP 504\n at Gateway.route(Gateway.java:92)",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "runbook-1:2",
+          "topology-1:2",
+          "topology-1:3",
+          "topology-1:4"
+        ],
+        "roots": [
+          "db:mysql-inventory"
+        ],
+        "candidates": [
+          "db:mysql-inventory"
+        ],
+        "chains": [
+          [
+            "err:http_504",
+            "svc:api-gateway",
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ]
+        ],
+        "remedy": "runbook-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 1.0,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"api-gateway\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 504 at edge\"}}]}",
+        "gold": [
+          "err:http_504",
+          "svc:api-gateway",
+          "svc:checkout",
+          "svc:inventory",
+          "db:mysql-inventory"
+        ],
+        "hits": [
+          "incident-1:2",
+          "runbook-1:2",
+          "runbook-1:1",
+          "incident-1:1",
+          "topology-1:2"
+        ],
+        "roots": [
+          "db:mysql-inventory"
+        ],
+        "candidates": [
+          "db:mysql-inventory"
+        ],
+        "chains": [
+          [
+            "err:http_504",
+            "svc:api-gateway",
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ],
+          [
+            "svc:api-gateway",
+            "svc:checkout",
+            "svc:inventory",
+            "db:mysql-inventory",
+            "action:add index on reservations(sku, state) online after plan review"
+          ]
+        ],
+        "remedy": "runbook-1:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.787702056960637,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "panic: ERR_CART_STALE\ngoroutine 17 [running]:\nmain.cart()\n /srv/main.go:81",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "runbook-2:2",
+          "topology-2:2",
+          "topology-2:3",
+          "topology-2:4"
+        ],
+        "roots": [
+          "mw:redis-order-cache"
+        ],
+        "candidates": [
+          "mw:redis-order-cache"
+        ],
+        "chains": [
+          [
+            "err:err_cart_stale",
+            "svc:order",
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ]
+        ],
+        "remedy": "runbook-2:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 1.0,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"OrderService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_CART_STALE after refresh\"}}]}",
+        "gold": [
+          "err:err_cart_stale",
+          "svc:order",
+          "svc:cart",
+          "svc:pricing",
+          "mw:redis-order-cache"
+        ],
+        "hits": [
+          "incident-2:2",
+          "runbook-2:2",
+          "runbook-2:1",
+          "incident-2:1",
+          "topology-2:2"
+        ],
+        "roots": [
+          "mw:redis-order-cache"
+        ],
+        "candidates": [
+          "mw:redis-order-cache"
+        ],
+        "chains": [
+          [
+            "err:err_cart_stale",
+            "svc:order",
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ],
+          [
+            "svc:order",
+            "svc:cart",
+            "svc:pricing",
+            "mw:redis-order-cache",
+            "action:cap promotion TTL and verify eviction rate"
+          ]
+        ],
+        "remedy": "runbook-2:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.787702056960637,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Unhealthy pod/auth-svc-9 Readiness probe failed: HTTP 502",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:2",
+          "runbook-3:2",
+          "runbook-3:1",
+          "topology-3:2",
+          "topology-3:3"
+        ],
+        "roots": [
+          "mw:redis-session-cache"
+        ],
+        "candidates": [
+          "mw:redis-session-cache"
+        ],
+        "chains": [
+          [
+            "err:http_502",
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ],
+          [
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ]
+        ],
+        "remedy": "runbook-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9558295932317544,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"auth-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"HTTP 502 signing in\"}}]}",
+        "gold": [
+          "err:http_502",
+          "svc:auth",
+          "svc:profile",
+          "svc:token",
+          "mw:redis-session-cache"
+        ],
+        "hits": [
+          "incident-3:2",
+          "runbook-3:2",
+          "topology-3:2",
+          "topology-3:3",
+          "incident-3:1"
+        ],
+        "roots": [
+          "mw:redis-session-cache"
+        ],
+        "candidates": [
+          "mw:redis-session-cache"
+        ],
+        "chains": [
+          [
+            "err:http_502",
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ],
+          [
+            "svc:auth",
+            "svc:profile",
+            "svc:token",
+            "mw:redis-session-cache",
+            "action:rollback token pool size and check connected_clients"
+          ]
+        ],
+        "remedy": "runbook-3:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 1.0,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "java.lang.IllegalStateException: ERR_PAY_PENDING\n at Charge.submit(Charge.java:44)",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "runbook-4:2",
+          "topology-4:2",
+          "topology-4:4",
+          "topology-4:3"
+        ],
+        "roots": [
+          "db:tidb-ledger"
+        ],
+        "candidates": [
+          "db:tidb-ledger"
+        ],
+        "chains": [
+          [
+            "err:err_pay_pending",
+            "svc:payment",
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ]
+        ],
+        "remedy": "runbook-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9828920819566879,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"PaymentService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_PAY_PENDING on submit\"}}]}",
+        "gold": [
+          "err:err_pay_pending",
+          "svc:payment",
+          "svc:billing",
+          "svc:ledger",
+          "db:tidb-ledger"
+        ],
+        "hits": [
+          "incident-4:2",
+          "runbook-4:2",
+          "runbook-4:1",
+          "topology-4:2",
+          "incident-4:1"
+        ],
+        "roots": [
+          "db:tidb-ledger"
+        ],
+        "candidates": [
+          "db:tidb-ledger"
+        ],
+        "chains": [
+          [
+            "err:err_pay_pending",
+            "svc:payment",
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ],
+          [
+            "svc:payment",
+            "svc:billing",
+            "svc:ledger",
+            "db:tidb-ledger",
+            "action:split the hot region and verify commit p99"
+          ]
+        ],
+        "remedy": "runbook-4:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning BackOff pod/recommend-svc-7 CrashLoopBackOff ERR_FEED_EMPTY",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "runbook-5:2",
+          "runbook-5:1",
+          "topology-5:2",
+          "topology-5:3"
+        ],
+        "roots": [
+          "mw:kafka-cluster"
+        ],
+        "candidates": [
+          "mw:kafka-cluster"
+        ],
+        "chains": [
+          [
+            "err:err_feed_empty",
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ],
+          [
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ]
+        ],
+        "remedy": "runbook-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9558295932317544,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"RecommendService\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"ERR_FEED_EMPTY on mobile\"}}]}",
+        "gold": [
+          "err:err_feed_empty",
+          "svc:recommend",
+          "svc:feed",
+          "infra:k8s-worker-pool",
+          "mw:kafka-cluster"
+        ],
+        "hits": [
+          "incident-5:2",
+          "runbook-5:2",
+          "runbook-5:1",
+          "topology-5:2",
+          "incident-5:1"
+        ],
+        "roots": [
+          "mw:kafka-cluster"
+        ],
+        "candidates": [
+          "mw:kafka-cluster"
+        ],
+        "chains": [
+          [
+            "err:err_feed_empty",
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ],
+          [
+            "svc:recommend",
+            "svc:feed",
+            "infra:k8s-worker-pool",
+            "mw:kafka-cluster",
+            "action:restore broker capacity and confirm ISR recovery"
+          ]
+        ],
+        "remedy": "runbook-5:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "Warning Killing pod/coupon-svc-2 Last State: OOMKilled Exit Code: 137",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "runbook-6:2",
+          "incident-6:3",
+          "topology-6:2",
+          "runbook-6:1"
+        ],
+        "roots": [
+          "infra:coredns"
+        ],
+        "candidates": [
+          "infra:coredns"
+        ],
+        "chains": [
+          [
+            "err:oom_killed",
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ],
+          [
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ]
+        ],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 0.75,
+          "MRR": 1.0,
+          "NDCG@5": 0.8048099750039491,
+          "CausalChainCompleteness": 0.75,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      },
+      {
+        "category": "C",
+        "query": "{\"status\": \"firing\", \"alerts\": [{\"labels\": {\"service\": \"coupon-svc\", \"alertname\": \"HighFailureRate\"}, \"annotations\": {\"summary\": \"OOMKilled during voucher sale\"}}]}",
+        "gold": [
+          "err:oom_killed",
+          "svc:coupon",
+          "svc:promo",
+          "infra:istio-ingress",
+          "infra:coredns"
+        ],
+        "hits": [
+          "incident-6:2",
+          "runbook-6:2",
+          "incident-6:3",
+          "topology-6:2",
+          "topology-6:3"
+        ],
+        "roots": [
+          "infra:coredns"
+        ],
+        "candidates": [
+          "infra:coredns"
+        ],
+        "chains": [
+          [
+            "err:oom_killed",
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ],
+          [
+            "svc:coupon",
+            "svc:promo",
+            "infra:istio-ingress",
+            "infra:coredns",
+            "action:rollback Corefile and probe cluster DNS"
+          ]
+        ],
+        "remedy": "runbook-6:2",
+        "scores": {
+          "RootCauseHit@1": 1,
+          "RootCauseHit@3": 1,
+          "Recall@5": 1.0,
+          "MRR": 1.0,
+          "NDCG@5": 0.9558295932317544,
+          "CausalChainCompleteness": 1.0,
+          "DeprecatedRunbookLeakRate": 0,
+          "ActiveRunbookHit@1": 1
+        }
+      }
+    ]
+  }
+}

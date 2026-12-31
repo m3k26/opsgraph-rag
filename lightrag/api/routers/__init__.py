@@ -9,7 +9,16 @@ process (e.g. across tests), which produced "Duplicate Operation ID"
 warnings before the factories were converted to local routers.
 """
 
-from .ollama_api import OllamaAPI
-from .openai_api import OpenAIAPI
-
 __all__ = ["OllamaAPI", "OpenAIAPI"]
+
+
+def __getattr__(name):
+    if name == "OllamaAPI":
+        from .ollama_api import OllamaAPI
+
+        return OllamaAPI
+    if name == "OpenAIAPI":
+        from .openai_api import OpenAIAPI
+
+        return OpenAIAPI
+    raise AttributeError(name)

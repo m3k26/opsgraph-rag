@@ -1,3 +1,21 @@
+# OpsGraph-RAG — 基于 LightRAG 的云原生故障因果图谱与多跳根因诊断引擎
+
+从网关 504 沿结算、库存追溯到数据库，查看每跳证据并选择有效预案。基于 LightRAG 扩展，离线诊断仅需 Python 3.12+ 与标准库 SQLite。
+
+[架构与上手指南](OPSGRAPH_GUIDE_CN.md) · [消融报告](docs/OPSGRAPH_BENCHMARK_REPORT.md) · [逐例排名](docs/OPSGRAPH_BENCHMARK_REPORT.json) · [核心源码](lightrag/opsgraph/)
+
+在 12 道合成多跳题上，前五条证据的路径覆盖率从单跳的 50.00% 提升至完整模式的 91.67%。全套基准含 24 篇文档与 36 道题。
+
+```sh
+python benchmarks/opsgraph_bench/run_benchmark.py
+python benchmarks/opsgraph_bench/test_opsgraph_bench.py
+```
+
+[HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) · [MIT License](LICENSE)
+
+<details>
+<summary>展开上游 LightRAG 原始说明、致谢与许可</summary>
+
 <div align="center">
 
 <div style="margin: 20px 0;">
@@ -755,3 +773,5 @@ primaryClass={cs.IR}
     </div>
   </div>
 </div>
+
+</details>

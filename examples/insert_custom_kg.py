@@ -58,6 +58,7 @@ custom_kg = {
         },
     ],
     "relationships": [
+        # Use "Source1<SEP>Source2" with weight >= 2 for two distinct chunks.
         # Each real source_id contributes an evidence-count floor of 1.0.
         # Larger values are optional boosts; omit source_id for a source-less
         # non-negative fractional weight.

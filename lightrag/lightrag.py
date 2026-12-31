@@ -5938,6 +5938,9 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
         evidence sources. Explicit weights may boost that baseline; omit the
         relationship ``source_id`` to use a fractional source-less weight.
 
+        A literal chunk alias takes precedence over a <SEP>-joined
+        list of aliases. All list members must resolve to map the list.
+
         Writing an entity or relation that already exists replaces its
         description, type and keywords but MERGES its provenance: the custom
         chunk joins the ``entity_chunks`` / ``relation_chunks`` row, the graph
@@ -6138,6 +6141,19 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
 
                 await run_in_chunking_executor(_build_custom_kg_chunks)
 
+                def resolve_chunk_alias(alias):
+                    # Preserve literal aliases containing the separator. Resolve
+                    # joined aliases only if every component names a real chunk.
+                    if alias in chunk_to_source_map:
+                        return chunk_to_source_map[alias]
+                    if isinstance(alias, str) and GRAPH_FIELD_SEP in alias:
+                        parts = alias.split(GRAPH_FIELD_SEP)
+                        if all(part in chunk_to_source_map for part in parts):
+                            return GRAPH_FIELD_SEP.join(
+                                dict.fromkeys(chunk_to_source_map[p] for p in parts)
+                            )
+                    return "UNKNOWN"
+
                 # Validate the source IDs that will actually be persisted. Custom
                 # KG relationships refer to chunk aliases, and even a historical
                 # no-source placeholder can be a real alias that resolves to a
@@ -6146,7 +6162,7 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
                 for index, relationship_data in enumerate(normalized_relationships):
                     source_alias = relationship_data["source_id"]
                     source_id = (
-                        chunk_to_source_map.get(source_alias, "UNKNOWN")
+                        resolve_chunk_alias(source_alias)
                         if source_alias
                         else ""
                     )
@@ -6182,7 +6198,7 @@ class LightRAG(_RoleLLMMixin, _StorageMigrationMixin, _PipelineMixin):
                         "description", "No description provided"
                     )
                     source_chunk_id = entity_data.get("source_id", "UNKNOWN")
-                    source_id = chunk_to_source_map.get(source_chunk_id, "UNKNOWN")
+                    source_id = resolve_chunk_alias(source_chunk_id)
                     file_path = normalize_document_file_path(
                         entity_data.get("file_path", "custom_kg")
                     )

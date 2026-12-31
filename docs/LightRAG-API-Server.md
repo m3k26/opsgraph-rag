@@ -1632,6 +1632,28 @@ You can test the API endpoints using the provided curl commands or through the S
 
 The `/health` endpoint reports operational state and selected configuration, including role LLM configuration, LLM/embedding/rerank queue status, workspace/storage workspace mapping, VLM enablement, rerank enablement, and pipeline busy/scanning/destructive status. It always returns HTTP 200 so it stays usable as a liveness probe, but the configuration and operational diagnostics are returned **only to authenticated callers** (valid JWT or `X-API-Key`). Unauthenticated callers receive only liveness signals (`status`, `auth_mode`, `core_version`, `api_version`, `pipeline_busy`/`pipeline_active`, and the WebUI title/availability fields — all of which are also exposed by the unauthenticated `/auth-status` endpoint or are plain booleans). Provide credentials to retrieve the full payload, e.g. `curl -H "X-API-Key: <key>" http://localhost:9621/health`.
 
+### OpsGraph incident diagnosis
+
+The authenticated `/opsgraph` routes use the server workspace in
+`WORKING_DIR/opsgraph.sqlite3`. Use `GET /opsgraph/health` and `GET /opsgraph/stats`
+to check the workspace and its document, chunk, entity and edge counts.
+
+1. Send `{"doc_id":"run","content":"HTTP 504 caused by slow RPC\nMitigation: scale workers"}` to `POST /opsgraph/documents`. Reusing an ID replaces the document. Identical content returns its existing ID within this workspace.
+2. Send `{"query":"Envoy 504","top_k":5}` or an Alertmanager payload to `POST /opsgraph/diagnose`. Inspect warnings before using any recommendations. Optional document fields include `status` (`active` or `deprecated`) and `incident_timestamp` (ISO 8601 or Unix seconds). Untimed evidence has full weight. Timed evidence decays by a factor of `exp(-0.01 * age_days)`.
+3. Explore directed edges with `GET /opsgraph/subgraph?seed=err:http_504&hops=2`. Use `DELETE /opsgraph/documents/run` to withdraw local evidence. A provenance mismatch returns HTTP 409 and rolls back the change.
+
+`POST /opsgraph/sync-custom-kg` exports the entire snapshot, including deprecated
+documents. Joined source aliases resolve to distinct chunk IDs before relation
+weight validation. LightRAG merges provenance and keeps one relation per
+unordered pair. The directed graph and deprecation rules remain local to
+OpsGraph. Sync is an upsert. Local updates and deletions cannot retract prior
+exports. If a push fails, inspect the error and retry the snapshot to complete
+partial writes.
+
+To use the same database over MCP, run
+`python -m lightrag.opsgraph.mcp_server --db WORKING_DIR/opsgraph.sqlite3 --workspace NAME`
+with the server's actual directory and workspace name.
+
 ## Asynchronous Document Indexing with Progress Tracking
 
 LightRAG implements asynchronous document indexing to enable frontend monitoring and querying of document processing progress. Upon uploading files or inserting text through designated endpoints, a unique Track ID is returned to facilitate real-time progress monitoring.

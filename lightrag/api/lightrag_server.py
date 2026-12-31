@@ -74,6 +74,7 @@ from lightrag.parser.routing import (
 from lightrag.parser.external.mineru.cache import MinerUParserOptions
 from lightrag.api.routers.query_routes import create_query_routes
 from lightrag.api.routers.graph_routes import create_graph_routes
+from lightrag.api.routers.opsgraph_routes import create_opsgraph_routes
 from lightrag.api.routers.ollama_api import OllamaAPI
 from lightrag.api.routers.openai_api import OpenAIAPI
 from lightrag.api.routers.ui_customization_routes import create_ui_customization_routes
@@ -2766,6 +2767,9 @@ def create_app(args):
     app.include_router(create_document_routes(rag, doc_manager, api_key))
     app.include_router(create_query_routes(rag, api_key, args.top_k))
     app.include_router(create_graph_routes(rag, api_key))
+    app.include_router(
+        create_opsgraph_routes(rag, api_key, working_dir=args.working_dir)
+    )
     # Public read-only customization surface — registered unconditionally:
     # without a bundle it answers 200 {"customized": false, ...}.
     app.include_router(

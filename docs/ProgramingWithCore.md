@@ -1713,6 +1713,10 @@ weight is an optional importance boost:
 weight >= len(distinct real source IDs)
 ```
 
+For custom KG entities and relationships, a literal chunk alias takes
+precedence. Otherwise a `<SEP>`-joined list resolves when every alias names a
+chunk in the payload. The weight floor counts distinct resolved chunk IDs.
+
 Multiple source IDs use the `<SEP>` separator. Empty values and the historical
 no-source placeholders `manual_creation` and `UNKNOWN` are not evidence. When
 a relation has no real source IDs, its evidence count is zero, so a

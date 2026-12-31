@@ -1,3 +1,44 @@
+# 🕸️ OpsGraph-RAG — 基于 LightRAG 的云原生故障因果图谱与多跳根因诊断引擎
+
+> 基于 [HKUDS/LightRAG](https://github.com/HKUDS/LightRAG) (MIT License) 深度二次开发的云原生分布式系统故障根因分析（RCA）、因果子图推理与排障预案 GraphRAG 引擎。
+>
+> 📖 **[完整中文架构设计、复现指南与面试解析 (OPSGRAPH_GUIDE_CN.md)](./OPSGRAPH_GUIDE_CN.md)** · 📊 **[36 题云原生微服务多跳故障消融评测报告](./docs/OPSGRAPH_BENCHMARK_REPORT.md)** · 🧩 **[核心源码 (`lightrag/opsgraph/`)](./lightrag/opsgraph/)**
+
+### 核心二次开发特性（OpsGraph-RAG Secondary Development Highlights）
+
+- **多信号运维实体消歧与防误合护栏 (`entity_resolution.py`)**：针对复盘报告、K8s 清单与中文预案中大量的异名同义（如 `deploy/checkout-svc-prod` / `CheckoutService` / `结算服务`、`OOMKilled` / `ExitCode 137`），结合双语词典、部署规范化与资源前后缀反碰撞机制（严防 `redis-order-cache` 与 `redis-session-cache` 等同名后缀组件误合），在基准语料上消减 **28.33%** 冗余图节点且实现 **0% 误合并率**。
+- **有向因果图谱、个性化 PageRank (PPR) 与反向因果束搜索 (`causal_graph.py`)**：克服传统无向 1 跳图检索被下游雪崩表象淹没的缺陷，引入 `CAUSED_BY` / `TRIGGERS` / `DEPENDS_ON` / `MITIGATED_BY` 有向因果边，通过因果上游加权的 **Personalized PageRank (`alpha=0.85`)** 与无环束搜索（Beam Search）回溯 3~4 跳上游根因链路，B 类跨服务级联雪崩因果链完整率从 1 跳图检索的 **50.00% 提升至 91.67%**。
+- **三路混合检索与拓扑重排 (`hybrid_retriever.py`)**：通过 `RRF (k=60)` 无量纲融合 `Graph PPR/Causal`、`Okapi BM25`（精准匹配错误码与 K8s 事件）及 `384 维本地稠密向量`，整体 `Recall@5` 从纯向量检索的 **31.48% 提升至 86.11%**，`NDCG@5` 达 **0.8822**。
+- **引用计数归属锚点增量清理与预案时效治理 (`incremental_index.py`)**：严格遵循 LightRAG 归属清理与边权重契约（`weight >= distinct_sources`），基于 SQLite 事务锚点实现单文档毫秒级（平均 **1.41 ms**）增量替换与安全删除（精准回收孤立边并保留跨文档共享服务节点），结合时间衰减与 `deprecated` 状态过滤，将废弃预案泄漏率从 **44.44% 降至 0%**。
+- **原始报错堆栈与监控告警实时关联 (`log_correlator.py`)**：直接解析 Java/Python/Go 异常堆栈、Kubernetes 事件、网关 502/503/504 日志及 Prometheus Alertmanager JSON 载荷，自动提取故障种子节点触发多跳图诊断。
+- **LightRAG 原生桥接、FastAPI 诊断路由与标准 MCP 服务 (`bridge.py` / `opsgraph_routes.py` / `mcp_server.py`)**：支持一键导出/同步 `LightRAG.ainsert_custom_kg` 格式，内置 `/opsgraph/*` 7 个认证 REST 接口及 JSON-RPC 2.0 `stdio MCP` 服务。
+
+### 离线四组消融评测实测结果（24 篇云原生运维语料 · 36 道黄金诊断题）
+
+| 指标 | `naive_dense` (纯向量) | `local_1hop_no_er` (1跳无消歧图) | `opsgraph_hybrid_no_ppr` (消歧+双路混合) | `opsgraph_full` (完整因果图+PPR) |
+| --- | ---: | ---: | ---: | ---: |
+| **RootCauseHit@1** | 0.333333 | 0.000000 | 0.444444 | **1.000000** |
+| **RootCauseHit@3** | 0.638889 | 0.166667 | 0.805556 | **1.000000** |
+| **Recall@5** | 0.314815 | 0.333333 | 0.465278 | **0.861111** |
+| **NDCG@5** | 0.277038 | 0.376697 | 0.416591 | **0.882222** |
+| **总体因果链完整率** | 46.30% | 38.19% | 67.13% | **93.75%** |
+| **B 类 3~4 跳雪崩因果链完整率** | 44.44% | 50.00% | 59.03% | **91.67%** |
+| **实体冗余节点消减率 / 误合并率** | 0% / 0% | 0% / 0% | 28.33% / 0% | **28.33% / 0.00%** |
+| **废弃排障预案泄漏率** | 44.44% | 0.00% | 33.33% | **0.00%** |
+| **平均诊断延迟 / 增量清理延迟** | 10.42 ms / 1.41 ms | 1.27 ms / 1.41 ms | 11.10 ms / 1.41 ms | **10.01 ms / 1.41 ms** |
+
+```bash
+# 零配置离线复现全部 28 项测试与 36 题消融基准（仅需 Python 3.12+ 标准库）
+python -m unittest discover -s tests/opsgraph -p "test_*.py" -v
+python benchmarks/opsgraph_bench/test_opsgraph_bench.py -v
+python benchmarks/opsgraph_bench/run_benchmark.py
+```
+
+---
+
+<details>
+<summary><b>⬇️ 点击展开上游底座说明 (Original HKUDS/LightRAG README, Credits & MIT License)</b></summary>
+
 <div align="center">
 
 <div style="margin: 20px 0;">
@@ -755,3 +796,5 @@ primaryClass={cs.IR}
     </div>
   </div>
 </div>
+
+</details>
